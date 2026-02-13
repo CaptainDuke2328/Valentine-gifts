@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stories for Jaannuu 💗</title>
+  <style>
+    :root{
+      --bg1:#070814;
+      --bg2:#12153a;
+      --glass:#ffffff10;
+      --line:#ffffff22;
+      --text:#ffffff;
+      --muted:#ffffffb5;
+      --accent:#ff4fa3;
+      --accent2:#8a5cff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #ff4fa320 0%, transparent 60%),
+        radial-gradient(1000px 700px at 80% 25%, #8a5cff22 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      overflow:hidden;
+    }
+
+    .phone{
+      width:min(420px, 100%);
+      height:min(820px, 92vh);
+      border-radius:28px;
+      background: linear-gradient(180deg, #ffffff10, #00000020);
+      border:1px solid var(--line);
+      box-shadow: 0 20px 80px #00000090;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(12px);
+      user-select:none;
+      -webkit-user-select:none;
+      touch-action: manipulation; /* still allows swipe detection manually */
+    }
+
+    /* top bars */
+    .top{
+      position:absolute;
+      inset:12px 12px auto 12px;
+      z-index: 10;
+      pointer-events:auto;
+    }
+    .bars{
+      display:flex;
+      gap:6px;
+      margin-bottom:10px;
+    }
+    .bar{
+      flex:1;
+      height:3px;
+      border-radius:999px;
+      background:#ffffff22;
+      overflow:hidden;
+    }
+    .fill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius:999px;
+      transition: width .08s linear;
+    }
+
+    .headerRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+    .pfp{
+      width:34px;height:34px;border-radius:999px;
+      border:1px solid #ffffff30;
+      background: radial-gradient(circle at 30% 30%, #ff4fa355, #8a5cff44);
+      box-shadow: 0 0 0 2px #ffffff10;
+      flex:none;
+    }
+    .pname{
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    .pname b{
+      font-size:13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .pname span{
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .iconBtn{
+      width:34px;height:34px;
+      border-radius:12px;
+      border:1px solid #ffffff26;
+      background:#ffffff10;
+      color:#fff;
+      cursor:pointer;
+      font-weight:900;
+      transition:.18s ease;
+    }
+    .iconBtn:hover{ background:#ffffff18; transform: translateY(-1px); }
+    .iconBtn:active{ transform: translateY(0px) scale(.99); }
+
+    /* story area */
+    .story{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:74px 16px 92px 16px;
+      text-align:center;
+      z-index: 2;
+    }
+
+    .card{
+      width:100%;
+      max-width: 360px;
+      margin:0 auto;
+      background: #0000001a;
+      border:1px solid #ffffff20;
+      border-radius:22px;
+      padding:16px;
+      box-shadow: 0 12px 50px #00000070;
+    }
+    .big{
+      font-size: 68px;
+      filter: drop-shadow(0 0 18px #ff4fa330);
+      line-height:1;
+      margin-bottom:10px;
+    }
+    h1{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:.2px;
+    }
+    p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      line-height:1.55;
+      font-size: 14px;
+    }
+
+    /* bouquet builder */
+    .bouquetWrap{
+      margin-top:12px;
+      border-radius:18px;
+      border:1px solid #ffffff24;
+      background:#00000022;
+      padding:10px;
+    }
+    .counts{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-bottom:10px;
+      font-size:12px;
+      color:#ffffffd0;
+    }
+    .chip{
+      border:1px solid #ffffff2a;
+      background:#ffffff10;
+      padding:7px 10px;
+      border-radius:999px;
+    }
+    .flowers{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+      align-items:center;
+      min-height: 100px;
+    }
+    .flower{
+      font-size:22px;
+      opacity:0;
+      transform: scale(.7) translateY(10px);
+      animation: bloom .35s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes bloom{
+      to{ opacity:1; transform: scale(1) translateY(0); }
+    }
+
+    /* bottom controls */
+    .bottom{
+      position:absolute;
+      inset:auto 12px 12px 12px;
+      z-index: 10;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      pointer-events:auto;
+    }
+    .hint{
+      font-size:12px;
+      color:#ffffff9c;
+      text-align:center;
+      line-height:1.35;
+    }
+    .replyRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .reply{
+      flex:1;
+      border:1px solid #ffffff26;
+      background:#ffffff10;
+      border-radius:16px;
+      padding:12px 12px;
+      color:#fff;
+      font-size:13px;
+      outline:none;
+    }
+    .send{
+      width:52px;
+      border:1px solid #ffffff26;
+      background: linear-gradient(135deg, #ff4fa326, #8a5cff22);
+      border-radius:16px;
+      padding:12px 0;
+      cursor:pointer;
+      font-weight:900;
+      color:#fff;
+      transition:.18s ease;
+    }
+    .send:hover{ transform: translateY(-1px); }
+    .send:active{ transform: translateY(0px) scale(.99); }
+
+    /* tap zones */
+    .tapLeft,.tapRight{
+      position:absolute;
+      top:0; bottom:0;
+      width:50%;
+      z-index: 4; /* above story, below header/buttons */
+    }
+    .tapLeft{ left:0; }
+    .tapRight{ right:0; }
+
+    /* reactions */
+    .float{
+      position:absolute;
+      left: var(--x);
+      top: 110%;
+      font-size: var(--s);
+      filter: drop-shadow(0 0 12px #ff4fa330);
+      animation: rise var(--d) ease-in forwards;
+      pointer-events:none;
+      opacity:.98;
+      z-index: 20;
+    }
+    @keyframes rise{
+      0%{ transform: translate(-50%,0) scale(.9); opacity:0; }
+      10%{ opacity:1; }
+      100%{ top:-15%; transform: translate(-50%,-10px) scale(1.05); opacity:0; }
+    }
+
+    .toast{
+      position:absolute;
+      left:50%;
+      bottom:86px;
+      transform: translateX(-50%);
+      padding:10px 12px;
+      border-radius:999px;
+      background:#00000055;
+      border:1px solid #ffffff22;
+      backdrop-filter: blur(10px);
+      font-size:13px;
+      display:none;
+      z-index: 30;
+      max-width: calc(100% - 24px);
+      text-align:center;
+    }
+
+    /* FX */
+    .shake{ animation: shake .45s linear 1; }
+    @keyframes shake{
+      0%,100%{ transform: translate(0,0); }
+      20%{ transform: translate(-6px, 2px); }
+      40%{ transform: translate(7px, -2px); }
+      60%{ transform: translate(-5px, -1px); }
+      80%{ transform: translate(5px, 2px); }
+    }
+
+    /* Hold-to-pause indicator */
+    .pausedBanner{
+      position:absolute;
+      top:56px;
+      left:50%;
+      transform: translateX(-50%);
+      background:#00000055;
+      border:1px solid #ffffff22;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      color:#fff;
+      backdrop-filter: blur(10px);
+      display:none;
+      z-index: 25;
+      pointer-events:none;
+    }
+
+    /* Love letter modal */
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:#00000085;
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      z-index: 40;
+      padding:12px;
+    }
+    .sheet{
+      width:100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #ffffff14, #00000025);
+      border:1px solid #ffffff26;
+      border-radius:22px;
+      box-shadow: 0 24px 90px #000000a0;
+      backdrop-filter: blur(12px);
+      overflow:hidden;
+      transform: translateY(14px);
+      animation: up .22s ease forwards;
+    }
+    @keyframes up{ to{ transform: translateY(0px); } }
+
+    .sheetTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px;
+      border-bottom:1px solid #ffffff1f;
+    }
+    .sheetTop b{ font-size:14px; }
+    .x{
+      width:38px;height:38px;
+      border-radius:14px;
+      border:1px solid #ffffff26;
+      background:#ffffff10;
+      color:#fff;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .x:hover{ background:#ffffff18; }
+    .letter{
+      padding:14px 12px 16px 12px;
+      color:#ffffffda;
+      font-size:13px;
+      line-height:1.6;
+      white-space:pre-wrap;
+    }
+    .sheetBtns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      padding:12px;
+      border-top:1px solid #ffffff1f;
+    }
+    .btn{
+      flex:1;
+      min-width: 150px;
+      border:1px solid #ffffff26;
+      background:#ffffff10;
+      color:#fff;
+      border-radius:16px;
+      padding:12px 10px;
+      cursor:pointer;
+      font-weight:900;
+      transition:.18s ease;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, #ff4fa326, #8a5cff22);
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+  </style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="top">
+      <div class="bars" id="bars"></div>
+      <div class="headerRow">
+        <div class="profile">
+          <div class="pfp"></div>
+          <div class="pname">
+            <b id="storyName">jaannuu 💗</b>
+            <span id="timeAgo">just now</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="iconBtn" onclick="toggleMute()" id="muteBtn" title="Sound">🔊</button>
+          <button class="iconBtn" onclick="shareStory()" title="Share">⤴</button>
+          <button class="iconBtn" onclick="restart()" title="Replay">↺</button>
+          <button class="iconBtn" onclick="spamHearts()" title="Spam hearts">💖</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pausedBanner" id="pausedBanner">⏸ Paused (hold)</div>
+
+    <div class="story" id="story"></div>
+
+    <!-- tap zones -->
+    <div class="tapLeft" id="tapLeft"></div>
+    <div class="tapRight" id="tapRight"></div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="bottom">
+      <div class="replyRow">
+        <input class="reply" id="reply" placeholder="Send a reply to jaannuu..." />
+        <button class="send" onclick="sendReply()">➤</button>
+      </div>
+      <div class="hint">
+        Tap right/left • <b>Hold to pause</b> • <b>Swipe up</b> for Love Letter • Share ⤴ copies message + link
+      </div>
+    </div>
+
+    <!-- Love letter sheet -->
+    <div class="overlay" id="overlay">
+      <div class="sheet">
+        <div class="sheetTop">
+          <b>💌 Love Letter</b>
+          <button class="x" onclick="closeLetter()">✕</button>
+        </div>
+        <div class="letter" id="letterText"></div>
+        <div class="sheetBtns">
+          <button class="btn" onclick="copyLetter()">Copy letter 📋</button>
+          <button class="btn primary" onclick="closeLetter()">Close 💗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== CUSTOMIZE ======
+  const NICKNAME = "jaannuu";
+  const DEFAULT_TO = "jaannuu";
+  const DEFAULT_FROM = "your boyfriend 😌";
+
+  // Love letter content (edit if you want)
+  const LOVE_LETTER = `Hey ${NICKNAME} 💗
+
+I know this is “just a link”… but I made it because I miss you.
+Every story is a little delivery from me to you — chocolates, teddy, flowers, hugs, kisses — everything I wish I could give you in real life right now.
+
+Your bouquet is exactly:
+6 roses 🌹, 12 lilies 🌸, 9 tulips 🌷
+
+If you’re reading this, I hope you’re smiling.
+I love you — more than yesterday, less than tomorrow.
+
+Always yours,
+${DEFAULT_FROM}`;
+
+  // ====== STORIES ======
+  const stories = [
+    { id:"intro",  emoji:"💗", title:`Hey ${NICKNAME}…`, text:"I made you something. Tap through these stories like Instagram 😌", react:"💖" },
+    { id:"choco",  emoji:"🍫", title:"Chocolates delivered", text:"Because you’re the sweetest part of my day. One bite = one kiss owed.", react:"🍫" },
+    { id:"teddy",  emoji:"🧸", title:"Teddy delivered", text:"He’s on cuddle duty until I can hold you for real.", react:"🧸" },
+    { id:"bouquet",emoji:"💐", title:"Custom bouquet delivered", text:"Built exactly how you wanted it:", react:"💐", bouquet:true },
+    { id:"hug",    emoji:"🤗", title:"Hug sent", text:"Close your eyes for 3 seconds… I’m hugging you tighter than Wi-Fi.", react:"🤗", fx:"shake" },
+    { id:"kiss",   emoji:"😘", title:"Kiss storm", text:"MWAH x infinity. Pink-tint mode activated.", react:"💋", fx:"kiss" },
+    { id:"final",  emoji:"✨", title:`That’s all, ${NICKNAME}`, text:"If you smile right now… mission successful. I love you 💗", react:"💖" }
+  ];
+
+  // ====== UI refs ======
+  const phone = document.getElementById("phone");
+  const storyEl = document.getElementById("story");
+  const barsEl = document.getElementById("bars");
+  const toastEl = document.getElementById("toast");
+  const replyEl = document.getElementById("reply");
+  const timeAgo = document.getElementById("timeAgo");
+  const muteBtn = document.getElementById("muteBtn");
+  const pausedBanner = document.getElementById("pausedBanner");
+  const overlay = document.getElementById("overlay");
+  const letterText = document.getElementById("letterText");
+  const tapLeft = document.getElementById("tapLeft");
+  const tapRight = document.getElementById("tapRight");
+
+  // ====== progress engine (time-based) ======
+  let idx = 0;
+  let muted = false;
+
+  // story timing
+  const STORY_MS = 5200; // per story
+  let running = true;
+  let paused = false;
+  let storyStart = 0;
+  let pausedAt = 0;
+  let raf = null;
+
+  // Swipe detection
+  let touchStartY = null;
+  let touchStartX = null;
+  let hasSwiped = false;
+
+  // Hold to pause detection
+  let holdTimer = null;
+  let isHolding = false;
+
+  // audio pop
+  let audioCtx;
+  function pop(freq=680, dur=0.12){
+    if(muted) return;
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type="sine";
+      o.frequency.value=freq;
+      g.gain.value=0.0001;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.01);
+      o.frequency.exponentialRampToValueAtTime(freq*0.75, audioCtx.currentTime + dur);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      o.stop(audioCtx.currentTime + dur + 0.02);
+    }catch(e){}
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.display = "block";
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(()=>toastEl.style.display="none", 1600);
+  }
+
+  function buildBars(){
+    barsEl.innerHTML = "";
+    for(let i=0;i<stories.length;i++){
+      const b = document.createElement("div");
+      b.className = "bar";
+      b.innerHTML = `<div class="fill" id="fill-${i}"></div>`;
+      barsEl.appendChild(b);
+    }
+  }
+
+  function setBars(progress=0){
+    for(let i=0;i<stories.length;i++){
+      const f = document.getElementById(`fill-${i}`);
+      if(i < idx) f.style.width = "100%";
+      else if(i > idx) f.style.width = "0%";
+      else f.style.width = `${progress}%`;
+    }
+  }
+
+  function randTime(){
+    const opts = ["just now","1m","2m","5m","7m","9m","12m"];
+    return opts[Math.floor(Math.random()*opts.length)];
+  }
+
+  // bouquet builder
+  function renderBouquet(){
+    const wrap = document.createElement("div");
+    wrap.className = "bouquetWrap";
+    wrap.innerHTML = `
+      <div class="counts">
+        <span class="chip">🌹 Roses: <b>6</b></span>
+        <span class="chip">🌸 Lilies: <b>12</b></span>
+        <span class="chip">🌷 Tulips: <b>9</b></span>
+      </div>
+      <div class="flowers" id="flowers"></div>
+    `;
+    return wrap;
+  }
+
+  function buildFlowers(){
+    const el = document.getElementById("flowers");
+    if(!el) return;
+
+    const roses=6, lilies=12, tulips=9;
+    const list=[];
+    for(let i=0;i<roses;i++) list.push("🌹");
+    for(let i=0;i<lilies;i++) list.push("🌸");
+    for(let i=0;i<tulips;i++) list.push("🌷");
+
+    // shuffle
+    for(let i=list.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+
+    el.innerHTML = "";
+    list.forEach((emo, n)=>{
+      const f=document.createElement("span");
+      f.className="flower";
+      f.textContent=emo;
+      f.style.animationDelay = (n * 0.045) + "s";
+      el.appendChild(f);
+    });
+  }
+
+  // FX / reactions
+  function floatEmojis(emoji, count=14){
+    for(let i=0;i<count;i++){
+      const f=document.createElement("div");
+      f.className="float";
+      f.textContent=emoji;
+      const x=Math.random()*80 + 10;
+      const s=Math.random()*22 + 18;
+      const d=Math.random()*1.4 + 1.1;
+      f.style.setProperty("--x", x+"%");
+      f.style.setProperty("--s", s+"px");
+      f.style.setProperty("--d", d+"s");
+      phone.appendChild(f);
+      setTimeout(()=>f.remove(), d*1000+200);
+    }
+  }
+
+  // Render story
+  function render(){
+    const s = stories[idx];
+    timeAgo.textContent = randTime();
+
+    storyEl.innerHTML = `
+      <div class="card">
+        <div class="big">${s.emoji}</div>
+        <h1>${s.title}</h1>
+        <p>${s.text}</p>
+        <div id="extra"></div>
+      </div>
+    `;
+
+    const extra = document.getElementById("extra");
+    if(s.bouquet){
+      extra.appendChild(renderBouquet());
+      buildFlowers();
+    }
+
+    // story-specific FX
+    if(s.fx === "shake"){
+      phone.classList.add("shake");
+      setTimeout(()=>phone.classList.remove("shake"), 450);
+    }
+    if(s.fx === "kiss"){
+      // tint
+      const old = phone.style.boxShadow;
+      phone.style.boxShadow = old + ", inset 0 0 0 9999px #ff4fa315";
+      setTimeout(()=>phone.style.boxShadow = old, 850);
+      floatEmojis("💋", 18);
+    }
+
+    pop(720 + Math.random()*120);
+    floatEmojis(s.react || "💖", 10);
+
+    // restart timing
+    storyStart = performance.now();
+    paused = false;
+    pausedBanner.style.display = "none";
+    startLoop();
+  }
+
+  function startLoop(){
+    cancelAnimationFrame(raf);
+    running = true;
+    setBars(0);
+
+    const loop = (t)=>{
+      if(!running) return;
+
+      if(paused){
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+
+      const elapsed = t - storyStart;
+      const pct = Math.max(0, Math.min(100, (elapsed / STORY_MS) * 100));
+      setBars(pct);
+
+      if(elapsed >= STORY_MS){
+        next(true);
+        return;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  function pause(){
+    if(paused) return;
+    paused = true;
+    pausedAt = performance.now();
+    pausedBanner.style.display = "block";
+  }
+
+  function resume(){
+    if(!paused) return;
+    paused = false;
+    pausedBanner.style.display = "none";
+    // shift storyStart forward by pause duration
+    const pausedFor = performance.now() - pausedAt;
+    storyStart += pausedFor;
+  }
+
+  function next(auto=false){
+    pop(820);
+    if(idx < stories.length - 1){
+      idx++;
+      render();
+    }else{
+      setBars(100);
+      running = false;
+      cancelAnimationFrame(raf);
+      if(!auto) toast("End 😌 tap ↺ to replay");
+    }
+  }
+
+  function prev(){
+    pop(520);
+    if(idx > 0){
+      idx--;
+      render();
+    }else{
+      toast("This is the first story 💗");
+    }
+  }
+
+  function restart(){
+    pop(740);
+    idx = 0;
+    running = true;
+    render();
+    toast("Replaying 💖");
+  }
+
+  function spamHearts(){
+    pop(880);
+    floatEmojis("💖", 26);
+    toast("💖 spam sent");
+  }
+
+  function toggleMute(){
+    muted = !muted;
+    muteBtn.textContent = muted ? "🔇" : "🔊";
+    toast(muted ? "Muted" : "Sound on");
+    pop(660);
+  }
+
+  // Reply (copies to clipboard)
+  async function sendReply(){
+    const msg = (replyEl.value || "").trim();
+    if(!msg){
+      toast("Type a reply first 😭");
+      pop(300);
+      return;
+    }
+    const payload = `To ${DEFAULT_TO}: ${msg}`;
+    try{
+      await navigator.clipboard.writeText(payload);
+      toast("Reply copied 📋");
+    }catch(e){
+      // fallback
+      window.prompt("Copy this reply:", payload);
+      toast("Copy manually ✅");
+    }
+    pop(760);
+    replyEl.value = "";
+    floatEmojis("💌", 14);
+  }
+
+  // ====== Upgrade #2: Swipe up opens Love Letter ======
+  function openLetter(){
+    pause();
+    letterText.textContent = LOVE_LETTER;
+    overlay.style.display = "flex";
+    floatEmojis("💌", 10);
+    toast("Love letter opened 💗");
+  }
+  function closeLetter(){
+    overlay.style.display = "none";
+    resume();
+  }
+  async function copyLetter(){
+    try{
+      await navigator.clipboard.writeText(LOVE_LETTER);
+      toast("Letter copied 📋");
+    }catch(e){
+      window.prompt("Copy the letter:", LOVE_LETTER);
+      toast("Copy manually ✅");
+    }
+    pop(760);
+  }
+
+  // ====== Upgrade #3: Share button ======
+  async function shareStory(){
+    const s = stories[idx];
+    const url = window.location.href;
+    const msg =
+`for ${NICKNAME} 💗
+Story: ${s.emoji} ${s.title}
+
+Open this link:
+${url}
+
+(Top tip: swipe up on the story 😉)`;
+
+    try{
+      await navigator.clipboard.writeText(msg);
+      toast("Shared message copied ⤴📋");
+    }catch(e){
+      window.prompt("Copy this share message:", msg);
+      toast("Copy manually ✅");
+    }
+    pop(880);
+    floatEmojis("✨", 12);
+  }
+
+  // ====== Upgrade #1: Hold to pause ======
+  function startHoldTimer(){
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(()=>{
+      isHolding = true;
+      pause();
+    }, 170); // short delay to avoid pausing on quick taps
+  }
+  function endHold(){
+    clearTimeout(holdTimer);
+    if(isHolding){
+      isHolding = false;
+      resume();
+    }
+  }
+
+  // Tap controls (don’t trigger if letter is open)
+  tapRight.addEventListener("click", (e)=>{
+    if(overlay.style.display === "flex") return;
+    if(isHolding) return; // ignore click when releasing hold
+    next(false);
+  });
+  tapLeft.addEventListener("click", (e)=>{
+    if(overlay.style.display === "flex") return;
+    if(isHolding) return;
+    prev();
+  });
+
+  // Hold + swipe listeners on phone (not on buttons/inputs)
+  phone.addEventListener("pointerdown", (e)=>{
+    const tag = (e.target.tagName || "").toLowerCase();
+    if(tag === "button" || tag === "input") return;
+    if(overlay.style.display === "flex") return;
+
+    // start hold-to-pause
+    startHoldTimer();
+
+    // start swipe tracking
+    hasSwiped = false;
+    touchStartY = e.clientY;
+    touchStartX = e.clientX;
+  });
+
+  phone.addEventListener("pointermove", (e)=>{
+    if(touchStartY == null || overlay.style.display === "flex") return;
+
+    const dy = e.clientY - touchStartY;
+    const dx = e.clientX - touchStartX;
+
+    // if they move a lot, don’t treat as hold
+    if(Math.abs(dy) > 14 || Math.abs(dx) > 14){
+      clearTimeout(holdTimer);
+    }
+
+    // swipe up threshold
+    if(!hasSwiped && dy < -60 && Math.abs(dx) < 80){
+      hasSwiped = true;
+      openLetter();
+    }
+  });
+
+  phone.addEventListener("pointerup", ()=>{
+    endHold();
+    touchStartY = null;
+    touchStartX = null;
+  });
+  phone.addEventListener("pointercancel", ()=>{
+    endHold();
+    touchStartY = null;
+    touchStartX = null;
+  });
+
+  // Close letter by tapping background
+  overlay.addEventListener("click", (e)=>{
+    if(e.target === overlay) closeLetter();
+  });
+
+  // init
+  buildBars();
+  render();
+</script>
+</body>
+</html>
